@@ -479,7 +479,9 @@ def render_feed(data, today=None):
     items, seen = [], set()
     for e in data.get('events', []):
         repo = e['repo']
-        short = repo.split('/', 1)[1] if repo.lower().startswith(me + '/') else repo
+        if not repo.lower().startswith(me + '/'):  # only show activity on my own repos
+            continue
+        short = repo.split('/', 1)[1]
         if short.lower() == me:  # skip the profile repo itself
             continue
         t = e['type']
