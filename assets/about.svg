@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350" role="img" aria-label="About Faaiz terminal">
+<style>
+t,text{font:500 15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace}
+.ln{animation:ln .01s linear both}
+@keyframes ln{from{opacity:0}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".02"/></pattern></defs>
+<rect x="1" y="1" width="998" height="348" rx="14" fill="#0b0f1a" stroke="#1f2a44" stroke-width="2"/>
+<path d="M1 15a14 14 0 0 1 14-14h970a14 14 0 0 1 14 14v25H1z" fill="#111827"/>
+<circle cx="24" cy="21" r="6" fill="#ff5f57"/>
+<circle cx="44" cy="21" r="6" fill="#febc2e"/>
+<circle cx="64" cy="21" r="6" fill="#28c840"/>
+<text x="500.0" y="26" text-anchor="middle" style="font:500 13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;fill:#7d8aa5">faaiz@github: ~ — zsh</text>
+<g class="ln" style="animation-delay:0.40s"><text x="28" y="70"><tspan fill="#a3e635">➜</tspan><tspan fill="#67e8f9"> ~ </tspan></text></g>
+<clipPath id="c0"><rect x="76" y="52" height="24" width="0"><animate attributeName="width" from="0" to="58" begin="0.65s" dur="0.36s" fill="freeze" calcMode="linear"/></rect></clipPath>
+<text x="76" y="70" fill="#e6edf3" clip-path="url(#c0)">whoami</text>
+<g class="ln" style="animation-delay:1.26s"><text x="28" y="94" xml:space="preserve"><tspan fill="#e6edf3">Faaiz Ali Ahmad</tspan><tspan fill="#9aa7bd"> — I build web apps, design games, and work with cloud &amp; security.</tspan></text></g>
+<g class="ln" style="animation-delay:1.38s"><text x="28" y="118"><tspan fill="#a3e635">➜</tspan><tspan fill="#67e8f9"> ~ </tspan></text></g>
+<clipPath id="c2"><rect x="76" y="100" height="24" width="0"><animate attributeName="width" from="0" to="130" begin="1.63s" dur="0.84s" fill="freeze" calcMode="linear"/></rect></clipPath>
+<text x="76" y="118" fill="#e6edf3" clip-path="url(#c2)">cat stack.json</text>
+<g class="ln" style="animation-delay:2.72s"><text x="28" y="142" xml:space="preserve"><tspan fill="#9aa7bd">{ </tspan><tspan fill="#67e8f9">&quot;web&quot;</tspan><tspan fill="#e6edf3">: [HTML, CSS, JavaScript, TypeScript],</tspan></text></g>
+<g class="ln" style="animation-delay:2.84s"><text x="28" y="166" xml:space="preserve"><tspan fill="#9aa7bd">  </tspan><tspan fill="#f472b6">&quot;code&quot;</tspan><tspan fill="#e6edf3">: [Java, Python],</tspan></text></g>
+<g class="ln" style="animation-delay:2.96s"><text x="28" y="190" xml:space="preserve"><tspan fill="#9aa7bd">  </tspan><tspan fill="#a78bfa">&quot;ship&quot;</tspan><tspan fill="#e6edf3">: [Vercel, GitHub Actions, Git], </tspan><tspan fill="#a3e635">&quot;focus&quot;</tspan><tspan fill="#e6edf3">: &quot;cybersecurity&quot; }</tspan></text></g>
+<g class="ln" style="animation-delay:3.08s"><text x="28" y="214"><tspan fill="#a3e635">➜</tspan><tspan fill="#67e8f9"> ~ </tspan></text></g>
+<clipPath id="c6"><rect x="76" y="196" height="24" width="0"><animate attributeName="width" from="0" to="112" begin="3.33s" dur="0.72s" fill="freeze" calcMode="linear"/></rect></clipPath>
+<text x="76" y="214" fill="#e6edf3" clip-path="url(#c6)">ls ./shipped</text>
+<g class="ln" style="animation-delay:4.30s"><text x="28" y="238" xml:space="preserve"><tspan fill="#fbbf24">zh-climate-solutions/  </tspan><tspan fill="#fbbf24">zatam-to-zim/  </tspan><tspan fill="#fbbf24">portfolio/  </tspan><tspan fill="#fbbf24">space-fighter/</tspan></text></g>
+<g class="ln" style="animation-delay:4.42s"><text x="28" y="262"><tspan fill="#a3e635">➜</tspan><tspan fill="#67e8f9"> ~ </tspan></text></g>
+<clipPath id="c8"><rect x="76" y="244" height="24" width="0"><animate attributeName="width" from="0" to="112" begin="4.67s" dur="0.72s" fill="freeze" calcMode="linear"/></rect></clipPath>
+<text x="76" y="262" fill="#e6edf3" clip-path="url(#c8)">echo $STATUS</text>
+<g class="ln" style="animation-delay:5.64s"><text x="28" y="286" xml:space="preserve"><tspan fill="#a3e635">● </tspan><tspan fill="#e6edf3">open to collaborate — let&#x27;s build something.</tspan></text></g>
+<g class="ln" style="animation-delay:5.76s"><text x="28" y="310"><tspan fill="#a3e635">➜</tspan><tspan fill="#67e8f9"> ~ </tspan></text><rect class="blink" x="78" y="295" width="9" height="18" fill="#67e8f9"/></g>
+<rect x="2" y="2" width="996" height="346" rx="13" fill="url(#scan)"/>
+</svg>
