@@ -1,0 +1,37 @@
+name: Lighthouse audit
+
+on:
+  schedule:
+    - cron: "37 7 * * 1"   # weekly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load current live assets
+        run: |
+          git fetch origin output --depth=1 || true
+          mkdir -p dist
+          git --work-tree=dist checkout origin/output -- . 2>/dev/null || true
+          git reset -q
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Lighthouse on live sites
+        run: python scripts/lighthouse_card.py --out dist
+      - name: Publish to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish_output.sh

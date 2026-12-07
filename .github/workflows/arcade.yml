@@ -1,0 +1,46 @@
+name: README arcade
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'c4|') || startsWith(github.event.issue.title, 'connect4|') || startsWith(github.event.issue.title, 'guestbook|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load current live assets
+        run: |
+          git fetch origin output --depth=1 || true
+          mkdir -p dist
+          git --work-tree=dist checkout origin/output -- . 2>/dev/null || true
+          git reset -q
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply move or signature
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: python scripts/arcade.py handle --out dist
+      - name: Publish to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish_output.sh
+      - name: Reply and close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

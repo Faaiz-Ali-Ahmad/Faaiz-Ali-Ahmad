@@ -12,12 +12,24 @@ def save(name, s):
     open(os.path.join(OUT, name), 'w').write(s)
 
 # ============================================================ HERO
-def hero():
+SKIES = {  # top, mid, bottom, building, star count
+    'night': ('#070a14', '#140f2e', '#2a1445', '#0d0b1f', 90),
+    'dawn':  ('#1e1b4b', '#7c3aed', '#fb923c', '#1a1433', 25),
+    'day':   ('#0c2a5b', '#1d4ed8', '#38bdf8', '#14213d', 0),
+    'dusk':  ('#1e1033', '#9d174d', '#f97316', '#170d26', 30),
+}
+
+def hero(env=None, out=None):
+    """env: {phase: night|dawn|day|dusk, weather: clear|clouds|rain|snow|storm|fog, temp: int, time: '4:32 PM', city: 'TORONTO'}"""
+    env = env or {}
+    phase = env.get('phase', 'night'); weather = env.get('weather', 'clear')
+    top, mid, bot, bcol, nstars = SKIES.get(phase, SKIES['night'])
+    random.seed(7)
     W, H = 1000, 380
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="Faaiz Ali Ahmad — web developer, game designer, cloud and cybersecurity">']
     o.append(f'''<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a14"/><stop offset=".65" stop-color="#140f2e"/><stop offset="1" stop-color="#2a1445"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".65" stop-color="{mid}"/><stop offset="1" stop-color="{bot}"/></linearGradient>
 <linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
 <animate attributeName="x1" values="0;-1;0" dur="8s" repeatCount="indefinite"/><animate attributeName="x2" values="1;2;1" dur="8s" repeatCount="indefinite"/></linearGradient>
 <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -51,16 +63,22 @@ def hero():
 .glitch{{animation:glitch 6s steps(1) infinite}}
 @keyframes catblink{{0%,92%,100%{{transform:scaleY(1)}}94%{{transform:scaleY(.15)}}}}
 @keyframes tail{{0%,100%{{transform:rotate(-12deg)}}50%{{transform:rotate(14deg)}}}}
+@keyframes rain{{from{{transform:translate(0,-60px)}}to{{transform:translate(-30px,420px)}}}}
+@keyframes snow{{from{{transform:translate(0,-20px)}}to{{transform:translate(-40px,400px)}}}}
+@keyframes cloud{{from{{transform:translateX(-260px)}}to{{transform:translateX(1060px)}}}}
+@keyframes bolt{{0%,88%,92%,100%{{opacity:0}}89%,91%{{opacity:.85}}}}
+@keyframes fog{{0%,100%{{transform:translateX(0)}}50%{{transform:translateX(-80px)}}}}
 @keyframes glitch{{0%,93%,100%{{transform:translate(0,0)}}94%{{transform:translate(3px,-1px)}}95%{{transform:translate(-3px,1px)}}96%{{transform:translate(1px,0)}}}}
 </style>
 <g clip-path="url(#frame)">
 <rect width="{W}" height="{H}" fill="url(#sky)"/>''')
     # aurora blobs
-    o.append('<g filter="url(#soft)" opacity=".35"><ellipse cx="200" cy="60" rx="260" ry="40" fill="#22d3ee"><animate attributeName="cx" values="200;320;200" dur="14s" repeatCount="indefinite"/></ellipse>'
+    if phase in ('night', 'dusk'): o.append('<g filter="url(#soft)" opacity=".35"><ellipse cx="200" cy="60" rx="260" ry="40" fill="#22d3ee"><animate attributeName="cx" values="200;320;200" dur="14s" repeatCount="indefinite"/></ellipse>'
              '<ellipse cx="700" cy="40" rx="240" ry="34" fill="#f472b6"><animate attributeName="cx" values="700;560;700" dur="17s" repeatCount="indefinite"/></ellipse></g>')
     # stars
-    for _ in range(90):
+    for _i in range(90):
         x, y = random.randint(0, W), random.randint(0, 220)
+        if _i >= nstars or weather in ('clouds', 'rain', 'storm', 'fog', 'snow') and _i % 2: continue
         s = random.choice([2, 2, 2, 3])
         c = random.choice(['#fff', '#c4f1ff', '#ffd6f2'])
         o.append(f'<rect class="tw" style="animation-delay:{random.uniform(0,3):.2f}s;animation-duration:{random.uniform(2,5):.1f}s" x="{x}" y="{y}" width="{s}" height="{s}" fill="{c}"/>')
@@ -71,7 +89,12 @@ def hero():
         for j in range(-r, r + 1):
             if i * i + j * j <= r * r and not ((i - 3) ** 2 + (j + 2) ** 2 <= (r - 1) ** 2):
                 moon.append(f'M{mx+i*4} {my+j*4}h4v4h-4z')
-    o.append(f'<path d="{"".join(moon)}" fill="#fde68a" filter="url(#glow)"/>')
+    if phase == 'night':
+        o.append(f'<path d="{"".join(moon)}" fill="#fde68a" filter="url(#glow)"/>')
+    else:  # pixel sun: high at day, low at dawn/dusk
+        sy = 70 if phase == 'day' else 190
+        sun = ''.join(f'M{mx+i*4} {sy+j*4}h4v4h-4z' for i in range(-7, 8) for j in range(-7, 8) if i * i + j * j <= 49)
+        o.append(f'<g filter="url(#glow)"><circle cx="{mx}" cy="{sy}" r="52" fill="{"#fde68a" if phase == "day" else "#fb923c"}" opacity=".18"/><path d="{sun}" fill="{"#fef08a" if phase == "day" else "#fdba74"}"/></g>')
     # spaceship (nod to Space-Fighter-Game)
     ship = ['00110000', '01111000', '11111110', '11111111', '11111110', '01111000', '00110000']
     sp = ''.join(f'M{c*3} {r*3}h3v3h-3z' for r, row in enumerate(ship) for c, v in enumerate(row) if v == '1')
@@ -86,16 +109,38 @@ def hero():
         bh = random.randint(50, 130)
         if 700 < x < 960:
             bh = random.randint(40, 70)
-        o.append(f'<rect x="{x}" y="{H-bh}" width="{bw}" height="{bh}" fill="#0d0b1f"/>')
+        o.append(f'<rect x="{x}" y="{H-bh}" width="{bw}" height="{bh}" fill="{bcol}"/>')
         for wy in range(H - bh + 10, H - 10, 14):
             for wx in range(x + 8, x + bw - 8, 12):
-                if random.random() < .28:
+                if random.random() < (.12 if phase == 'day' else .28):
                     col = random.choice(['#fbbf24', '#fcd34d', '#67e8f9', '#f472b6'])
                     cls = ' class="win"' if random.random() < .35 else ''
                     st = f' style="animation-delay:{random.uniform(0,7):.1f}s"' if cls else ''
                     o.append(f'<rect{cls}{st} x="{wx}" y="{wy}" width="5" height="6" fill="{col}" opacity=".75"/>')
         x += bw + random.randint(2, 8)
     o.append('</g>')
+
+    # ---- weather layer (behind the desk, over the city)
+    wr = random.Random(11)
+    if weather in ('clouds', 'rain', 'storm', 'snow', 'fog'):
+        ccol = {'day': '#cbd5e1', 'dawn': '#c4b5fd', 'dusk': '#f9a8d4'}.get(phase, '#334155')
+        for k in range(6):
+            cx0, cy0, sc = wr.randint(-200, 900), wr.randint(20, 150), wr.choice([4, 5, 6])
+            blob = ['..xxxx....', '.xxxxxxx..', 'xxxxxxxxxx', '.xxxxxxxx.']
+            d = ''.join(f'M{c*sc} {r*sc}h{sc}v{sc}h{-sc}z' for r, row in enumerate(blob) for c, v in enumerate(row) if v == 'x')
+            dur = wr.uniform(40, 80)
+            o.append(f'<g style="animation:cloud {dur:.0f}s linear infinite;animation-delay:-{wr.uniform(0, dur):.0f}s"><path transform="translate({cx0},{cy0})" d="{d}" fill="{ccol}" opacity="{.55 if weather == "clouds" else .7}"/></g>')
+    if weather in ('rain', 'storm'):
+        drops = ''.join(f'<rect x="{wr.randint(0, 1040)}" y="0" width="2" height="{wr.randint(10, 18)}" fill="#93c5fd" opacity=".55" style="animation:rain {wr.uniform(.5, .9):.2f}s linear infinite;animation-delay:-{wr.uniform(0, 1):.2f}s"/>' for _ in range(110))
+        o.append(f'<g transform="skewX(-12)">{drops}</g>')
+    if weather == 'snow':
+        o.append(''.join(f'<rect x="{wr.randint(0, 1040)}" y="0" width="{wr.choice([3, 3, 4])}" height="{wr.choice([3, 3, 4])}" fill="#f8fafc" opacity=".85" style="animation:snow {wr.uniform(4, 8):.1f}s linear infinite;animation-delay:-{wr.uniform(0, 8):.1f}s"/>' for _ in range(120)))
+    if weather == 'fog':
+        for k in range(4):
+            o.append(f'<rect x="-100" y="{150 + k * 55}" width="1300" height="40" rx="20" fill="#cbd5e1" opacity=".12" filter="url(#soft)" style="animation:fog {12 + k * 4}s ease-in-out infinite"/>')
+    if weather == 'storm':
+        o.append(f'<rect width="{W}" height="{H}" fill="#e0e7ff" style="animation:bolt 7s linear infinite"/>')
+        o.append('<path d="M300 0l-20 60h18l-26 70 46-86h-20l18-44z" fill="#fef08a" style="animation:bolt 7s linear infinite" filter="url(#glow)"/>')
 
     # ---- desk scene (right)
     o.append('<g class="float">')
@@ -160,6 +205,9 @@ def hero():
     # ---- name + roles (left)
     nx, ny, sc = 44, 104, 6
     o.append(f'<text x="{nx}" y="84" style="font:600 14px {MONO};fill:#7dd3fc;letter-spacing:3px" class="rise">HELLO, WORLD — I\'M</text>')
+    for (ttxt, ty) in (("FAAIZ ALI", ny), ("AHMAD", ny + 7 * sc + 14)):
+        for ox, oy in ((-3, 0), (3, 0), (0, -3), (0, 3), (3, 3)):
+            o.append(f'<path d="{pixel_path(ttxt, nx + ox, ty + oy, sc)}" fill="#070a14" opacity="{.9 if phase != 'night' else .5}"/>')
     o.append(f'<g class="rise" style="animation-delay:.15s"><g class="glitch">'
              f'<path d="{pixel_path("FAAIZ ALI", nx+3, ny+3, sc)}" fill="#f472b6" opacity=".55"/>'
              f'<path d="{pixel_path("FAAIZ ALI", nx, ny, sc)}" fill="url(#name)" filter="url(#glow)"/></g></g>')
@@ -210,7 +258,16 @@ def hero():
     o.append('</g>')
     o.append(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="#1f2a44" stroke-width="2"/>')
     o.append('</svg>')
-    save('hero.svg', '\n'.join(o))
+    if env.get('time'):
+        label = f"{env.get('city', 'TORONTO')} · {env.get('temp', '')}°C · {weather.upper()} · {env['time']}"
+        cw = len(label) * 7.6 + 34
+        o.insert(-2, f'<g transform="translate({W - cw - 18},16)"><rect width="{cw}" height="26" rx="13" fill="#070a14" fill-opacity=".72" stroke="#334155"/>'
+                     f'<circle cx="14" cy="13" r="4" fill="#a3e635"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+                     f'<text x="26" y="17.5" style="font:600 11.5px {MONO};fill:#e2e8f0;letter-spacing:.5px">{label}</text></g>')
+    svg = '\n'.join(o)
+    if out: open(out, 'w').write(svg)
+    else: save('hero.svg', svg)
+    return svg
 
 # ============================================================ ABOUT TERMINAL
 def about():
@@ -271,7 +328,7 @@ PROJECTS = [
     ('zh-climate', 'ZH CLIMATE', 'ZH Climate Solutions Inc.', 'Live business site for an Ontario HVAC, plumbing & electrical company — services and a 3-step online booking flow.', ['HTML', 'CSS', 'JS', 'Vercel'], '#22d3ee', 'LIVE'),
     ('zatam', 'ZATAM TO ZIM', 'Zatam to Zim', 'Browser game arcade for learning Sanskrit: 15-puzzle, memory match, snakes & ladders, tic-tac-toe and more.', ['HTML', 'JS', 'Games'], '#f472b6', 'LIVE'),
     ('portfolio', 'PORTFOLIO', 'faaiz-ali-ahmad-portfolio', 'My personal portfolio — who I am, what I build, and how to reach me.', ['HTML', 'CSS', 'Vercel'], '#a78bfa', 'LIVE'),
-    ('space-fighter', 'SPACE FIGHTER', 'Space-Fighter-Game', 'Arcade space shooter built in the browser with JavaScript. Dodge, shoot, survive.', ['JavaScript', 'Canvas', 'Game'], '#a3e635', 'REPO'),
+    ('space-fighter', 'SPACE FIGHTER', 'Space-Fighter-Game', 'Neon arcade shooter: clear alien waves, grab power-ups, chase the high score. Play in your browser.', ['JavaScript', 'Canvas', 'Web Audio'], '#a3e635', 'PLAY'),
 ]
 
 def wrap(s, n):
@@ -321,10 +378,11 @@ def title(slug, text, col):
          f'.b{{animation:b 1s steps(1) infinite}}@keyframes b{{50%{{opacity:0}}}}</style>',
          f'<defs><filter id="g" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
          f'<linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="{col}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>',
-         f'<path d="{pixel_path("//", 4, 18, 3)}" fill="#334155"/>',
-         f'<path d="{pixel_path(text, 46, 18, 3)}" fill="{col}" filter="url(#g)"/>',
-         f'<rect class="b" x="{46+tw+8}" y="18" width="9" height="21" fill="{col}"/>',
-         f'<rect class="ln" x="{46+tw+30}" y="28" width="{W-(46+tw+34)}" height="2" fill="url(#lg)"/>',
+         f'<rect x="0" y="6" width="{tw + 74}" height="44" rx="10" fill="#0b0f1a" stroke="#1f2a44"/>',
+         f'<path d="{pixel_path("//", 14, 18, 3)}" fill="#334155"/>',
+         f'<path d="{pixel_path(text, 50, 18, 3)}" fill="{col}" filter="url(#g)"/>',
+         f'<rect class="b" x="{50+tw+8}" y="18" width="9" height="21" fill="{col}"/>',
+         f'<rect class="ln" x="{50+tw+40}" y="28" width="{W-(50+tw+44)}" height="2" fill="url(#lg)"/>',
          '</svg>']
     save(f'title-{slug}.svg', '\n'.join(o))
 
@@ -333,6 +391,7 @@ def footer():
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Thanks for visiting">',
          '<defs><linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>'
          '<filter id="g" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>',
+         f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="#0b0f1a" stroke="#1f2a44"/><clipPath id="fc"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="13"/></clipPath>',
          '<style>.w{animation:w 4s ease-in-out infinite}@keyframes w{50%{transform:translateX(-60px)}}.b{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>']
     # pixel wave
     d = []
@@ -340,7 +399,7 @@ def footer():
     for k in range(0, W + 120, 8):
         h = int(10 + 8 * math.sin(k / 40))
         d.append(f'M{k} {H-h}h8v{h}h-8z')
-    o.append(f'<g class="w"><path d="{"".join(d)}" fill="url(#f)" opacity=".35"/></g>')
+    o.append(f'<g clip-path="url(#fc)"><g class="w"><path d="{"".join(d)}" fill="url(#f)" opacity=".35"/></g></g>')
     t = 'THANKS FOR VISITING'
     tw = text_width(t, 3)
     o.append(f'<path d="{pixel_path(t, (W-tw)//2, 24, 3)}" fill="url(#f)" filter="url(#g)"/>')
@@ -349,10 +408,61 @@ def footer():
     o.append('</svg>')
     save('footer.svg', '\n'.join(o))
 
+def featured():
+    W, H = 1000, 230
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="NEON PAWS: cyber-cat survivors arcade game. Play now.">']
+    o.append(f'''<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140b2b"/><stop offset="1" stop-color="#05121a"/></linearGradient>
+<linearGradient id="bd" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/>
+<animate attributeName="x1" values="0;1;0" dur="5s" repeatCount="indefinite"/><animate attributeName="x2" values="1;2;1" dur="5s" repeatCount="indefinite"/></linearGradient>
+<filter id="g" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6366f1" stroke-opacity=".12"/></pattern></defs>
+<style>.btn{{animation:btn 1.6s ease-in-out infinite}}@keyframes btn{{50%{{opacity:.75}}}}.bob{{animation:bob 2.4s ease-in-out infinite}}@keyframes bob{{50%{{transform:translateY(-5px)}}}}
+.bug{{animation:bug 6s linear infinite}}@keyframes bug{{from{{transform:translateX(0)}}to{{transform:translateX(-260px)}}}}</style>''')
+    o.append(f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16" fill="url(#bg)" stroke="url(#bd)" stroke-width="3"/>')
+    o.append(f'<rect x="4" y="4" width="{W-8}" height="{H-8}" rx="14" fill="url(#grid)"/>')
+    o.append(f'<text x="34" y="44" style="font:700 12px {MONO};fill:#fbbf24;letter-spacing:3px">★ FEATURED GAME · NEW</text>')
+    o.append(f'<path d="{pixel_path("NEON", 34, 62, 6)}" fill="#67e8f9" filter="url(#g)"/>')
+    o.append(f'<path d="{pixel_path("PAWS", 34 + text_width("NEON ", 6), 62, 6)}" fill="#fb923c" filter="url(#g)"/>')
+    o.append(f'<text x="34" y="136" style="font:400 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#cbd5e1">Cyber-cat survivors: auto-blast endless glitch bugs, stack upgrades, beat 3 bosses.</text>')
+    tags = ['7 weapons', '3 bosses', 'upgrade shop', 'mobile + gamepad', 'no libraries']
+    tx = 34
+    for t in tags:
+        w = len(t) * 7.6 + 20
+        o.append(f'<rect x="{tx}" y="152" width="{w:.0f}" height="24" rx="7" fill="#0b1020" stroke="#2a3658"/><text x="{tx+10}" y="168" style="font:500 12px {MONO};fill:#9aa7bd">{t}</text>')
+        tx += w + 8
+    o.append(f'<g class="btn"><rect x="34" y="186" width="190" height="34" rx="10" fill="#fb923c"/><text x="129" y="208" text-anchor="middle" style="font:800 14px {MONO};fill:#140b2b;letter-spacing:2px">▶ PLAY NOW</text></g>')
+    # cat + bugs vignette
+    cat = ['...........o..o.', '...........oooo.', '...........occo.', 'o..........ooyop', 'o..oooooooooooo.', '.o.oOooOooOooo..', '..ooooooooooooo.', '...oooooooooo...', '...o.o....o.o...', '...o.o....o.o...']
+    pal = {'o': '#fb923c', 'O': '#c2410c', 'y': '#fdba74', 'c': '#22d3ee', 'p': '#f472b6'}
+    d = ''.join(f'<rect x="{x*5}" y="{y*5}" width="5" height="5" fill="{pal[ch]}"/>' for y, row in enumerate(cat) for x, ch in enumerate(row) if ch in pal)
+    o.append(f'<g class="bob" filter="url(#g)"><g transform="translate(690,96)">{d}</g></g>')
+    o.append('<circle cx="730" cy="120" r="70" fill="none" stroke="#fb923c" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 8"/>')
+    bug = ['.g...g.', '..ggg..', '.gwgwg.', 'ggggggg', '.g.g.g.', 'g.....g']
+    bp = {'g': '#a3e635', 'w': '#fff'}
+    bd = ''.join(f'<rect x="{x*4}" y="{y*4}" width="4" height="4" fill="{bp[ch]}"/>' for y, row in enumerate(bug) for x, ch in enumerate(row) if ch in bp)
+    o.append(f'<clipPath id="cc"><rect x="4" y="4" width="{W-8}" height="{H-8}" rx="14"/></clipPath><g clip-path="url(#cc)">')
+    for i, (bx, by) in enumerate([(900, 60), (960, 140), (860, 170), (1010, 95)]):
+        o.append(f'<g class="bug" style="animation-delay:-{i*1.4:.1f}s"><g transform="translate({bx},{by})">{bd}</g></g>')
+    o.append('</g>')
+    o.append('<rect x="800" y="70" width="12" height="3" fill="#67e8f9" filter="url(#g)"><animate attributeName="x" values="780;960" dur=".9s" repeatCount="indefinite"/></rect>')
+    o.append('</svg>')
+    save('featured-neon-paws.svg', '\n'.join(o))
+
+def c4_buttons():
+    for c in range(1, 8):
+        o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44" role="img" aria-label="Drop a piece in column {c}">',
+             '<style>.a{animation:a 1.2s ease-in-out infinite}@keyframes a{50%{transform:translateY(3px)}}</style>',
+             '<rect x="1" y="1" width="118" height="42" rx="10" fill="#111a33" stroke="#334155" stroke-width="2"/>',
+             f'<g class="a"><path d="M22 14h8v8h6l-10 10-10-10h6z" fill="#f472b6"/></g>',
+             f'<path d="{pixel_path(str(c), 64, 12, 3)}" fill="#22d3ee"/>',
+             f'<text x="96" y="27" text-anchor="middle" style="font:700 9px {MONO};fill:#7d8aa5">DROP</text></svg>']
+        save(f'c4-col{c}.svg', '\n'.join(o))
+
 if __name__ == '__main__':
+    featured(); c4_buttons()
     hero(); about()
     for p in PROJECTS: card(*p)
     title('about', 'ABOUT', '#67e8f9'); title('projects', 'PROJECTS', '#f472b6')
-    title('stats', 'STATS', '#a3e635'); title('stack', 'TECH STACK', '#a78bfa'); title('activity', 'ACTIVITY', '#fbbf24')
+    title('stats', 'STATS', '#a3e635'); title('stack', 'TECH STACK', '#a78bfa'); title('activity', 'ACTIVITY', '#fbbf24'); title('arcade', 'ARCADE', '#f472b6')
     footer()
     print(sorted(os.listdir(OUT)))
