@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44" role="img" aria-label="Drop a piece in column 5">
+<style>.a{animation:a 1.2s ease-in-out infinite}@keyframes a{50%{transform:translateY(3px)}}</style>
+<rect x="1" y="1" width="118" height="42" rx="10" fill="#dbeafe" stroke="#94a3b8" stroke-width="2"/>
+<g class="a"><path d="M22 14h8v8h6l-10 10-10-10h6z" fill="#db2777"/></g>
+<path d="M64 12h15v3h-15zM64 15h3v3h-3zM64 18h12v3h-12zM76 21h3v3h-3zM76 24h3v3h-3zM64 27h3v3h-3zM76 27h3v3h-3zM67 30h9v3h-9z" fill="#0891b2"/>
+<text x="96" y="27" text-anchor="middle" style="font:700 9px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;fill:#6e7781">DROP</text></svg>

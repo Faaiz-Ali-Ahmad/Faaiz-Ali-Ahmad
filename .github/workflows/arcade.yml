@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   play:
-    if: startsWith(github.event.issue.title, 'c4|') || startsWith(github.event.issue.title, 'connect4|') || startsWith(github.event.issue.title, 'guestbook|')
+    if: startsWith(github.event.issue.title, 'c4|') || startsWith(github.event.issue.title, 'connect4|')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

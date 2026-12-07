@@ -175,8 +175,10 @@ def render_guestbook(gb):
 # ================================================================== entry points
 def render_all(out):
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, 'c4.svg'), 'w').write(render_c4(load(out, 'c4.json', c4_default())))
-    open(os.path.join(out, 'guestbook.svg'), 'w').write(render_guestbook(load(out, 'guestbook.json', [])))
+    from theme import to_light
+    svg = render_c4(load(out, 'c4.json', c4_default()))
+    open(os.path.join(out, 'c4.svg'), 'w').write(svg)
+    open(os.path.join(out, 'c4-light.svg'), 'w').write(to_light(svg))
 
 def handle(out, title, body, user):
     t = (title or '').strip().lower()

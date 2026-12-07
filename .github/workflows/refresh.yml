@@ -29,18 +29,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build live cards (banner, stats, city, achievements, quest log, arcade)
+      - name: Build live cards (banner, stats, city, arcade)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/live.py --out dist --user "${{ github.repository_owner }}"
-      - name: Render Lighthouse card from last audit
-        run: python scripts/lighthouse_card.py --out dist --render
-      - name: Build contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?palette=github-dark&color_snake=#22d3ee&color_dots=#161d2e,#0e4f5c,#0f7c8c,#14b8c9,#67e8f9&color_background=#0b0f1a
       - name: Publish to output branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

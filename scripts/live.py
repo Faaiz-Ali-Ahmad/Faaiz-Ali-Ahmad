@@ -50,8 +50,15 @@ if __name__ == '__main__':
     print('banner env:', env)
     gs.hero(env, out=os.path.join(a.out, 'hero.svg'))
     data = json.load(open(a.data)) if a.data else bs.fetch(a.user, os.environ.get('GITHUB_TOKEN'))
-    for name, fn in [('stats.svg', bs.render), ('city.svg', bs.render_city), ('achievements.svg', bs.render_achievements), ('feed.svg', bs.render_feed)]:
-        with open(os.path.join(a.out, name), 'w') as f: f.write(fn(data, None))
+    from theme import to_light
+    for name, fn in [('stats.svg', bs.render), ('city.svg', bs.render_city)]:
+        svg = fn(data, None)
+        with open(os.path.join(a.out, name), 'w') as f: f.write(svg)
+        if name == 'stats.svg':
+            with open(os.path.join(a.out, 'stats-light.svg'), 'w') as f: f.write(to_light(svg))
+    for old in ('achievements.svg', 'feed.svg', 'snake.svg', 'lighthouse.svg', 'guestbook.svg'):
+        try: os.remove(os.path.join(a.out, old))
+        except FileNotFoundError: pass
     # arcade boards re-render from saved state (state lives in <out>/state)
     arcade.render_all(a.out)
     print('wrote', sorted(os.listdir(a.out)))

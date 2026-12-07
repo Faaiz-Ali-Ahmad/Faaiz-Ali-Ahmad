@@ -1,9 +1,7 @@
 name: Lighthouse audit
 
 on:
-  schedule:
-    - cron: "37 7 * * 1"   # weekly
-  workflow_dispatch:
+  workflow_dispatch:   # run manually when you want fresh scores
 
 permissions:
   contents: write

@@ -465,4 +465,9 @@ if __name__ == '__main__':
     title('about', 'ABOUT', '#67e8f9'); title('projects', 'PROJECTS', '#f472b6')
     title('stats', 'STATS', '#a3e635'); title('stack', 'TECH STACK', '#a78bfa'); title('activity', 'ACTIVITY', '#fbbf24'); title('arcade', 'ARCADE', '#f472b6')
     footer()
+    from theme import to_light
+    for f in sorted(os.listdir(OUT)):
+        if f.endswith('-light.svg') or not f.endswith('.svg'): continue
+        if f.startswith(('about', 'title-', 'project-', 'c4-col', 'footer')):
+            open(os.path.join(OUT, f[:-4] + '-light.svg'), 'w').write(to_light(open(os.path.join(OUT, f)).read()))
     print(sorted(os.listdir(OUT)))
