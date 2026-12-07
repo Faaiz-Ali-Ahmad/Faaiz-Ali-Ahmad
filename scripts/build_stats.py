@@ -132,7 +132,8 @@ def fetch(user, token):
         'login': u['login'], 'name': u.get('name') or u['login'], 'created_at': u['created_at'],
         'followers': u.get('followers', 0),
         'repos': [{'name': r['name'], 'lang': r['language'], 'stars': r['stargazers_count'],
-                   'homepage': r.get('homepage'), 'fork': r['fork']} for r in repos],
+                   'homepage': r.get('homepage'), 'fork': r['fork'], 'pushed_at': r.get('pushed_at'),
+                   'created_at': r.get('created_at')} for r in repos],
         'days': days,
     }
 
@@ -507,7 +508,22 @@ def render_feed(data, today=None):
         if key in seen: continue
         seen.add(key)
         items.append((msg, ago(e['created_at'], None if not today else today)))
+        items[-1] = items[-1] + (e['created_at'],)
         if len(items) == 6: break
+    # fallback / top-up from repository timestamps (the events API can lag by hours)
+    have = {(it[0][3]) for it in items}
+    extra = []
+    for r in data.get('repos', []):
+        if r.get('fork') or r['name'].lower() == me: continue
+        if r.get('created_at'): extra.append((('NEW', '#a3e635', 'created repository', r['name']), r['created_at']))
+        if r.get('pushed_at') and r.get('pushed_at') != r.get('created_at'): extra.append((('PUSH', '#22d3ee', 'shipped updates to', r['name']), r['pushed_at']))
+    extra.sort(key=lambda x: x[1], reverse=True)
+    for msg, ts in extra:
+        if len(items) >= 6: break
+        if msg[3] in have and msg[0] == 'PUSH': continue
+        items.append((msg, ago(ts, today), ts)); have.add(msg[3])
+    items.sort(key=lambda it: it[2] if len(it) > 2 else '', reverse=True)
+    items = [(m, w) for (m, w, *_t) in items][:6]
     W = 1000
     H = 92 + max(1, len(items)) * 34 + 20
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Recent GitHub activity">']
