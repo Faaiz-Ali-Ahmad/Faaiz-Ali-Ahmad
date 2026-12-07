@@ -448,6 +448,23 @@ def featured():
     o.append('</svg>')
     save('featured-neon-paws.svg', '\n'.join(o))
 
+BADGES = [('room', 'WALK MY PIXEL ROOM', '#f472b6', 'room'), ('paws', 'PLAY NEON PAWS', '#fb923c', 'play'),
+          ('portfolio', 'PORTFOLIO', '#22d3ee', 'globe'), ('collab', "LET'S COLLABORATE", '#a3e635', 'mail')]
+BADGE_ICONS = {
+    'room': ['..x..', '.xxx.', 'xxxxx', 'x.x.x', 'x.x.x'], 'play': ['x....', 'xxx..', 'xxxxx', 'xxx..', 'x....'],
+    'globe': ['.xxx.', 'x.x.x', 'xxxxx', 'x.x.x', '.xxx.'], 'mail': ['xxxxx', 'xx.xx', 'x.x.x', 'x...x', 'xxxxx'],
+}
+def badges():
+    for slug, label, col, ic in BADGES:
+        w = int(len(label) * 8.2 + 52)
+        icon = ''.join(f'M{14 + c*2.4:.1f} {11 + r*2.4:.1f}h2.4v2.4h-2.4z' for r, row in enumerate(BADGE_ICONS[ic]) for c, v in enumerate(row) if v == 'x')
+        o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="36" viewBox="0 0 {w} 36" role="img" aria-label="{label.title()}">',
+             f'<style>.d{{animation:d 2s ease-in-out infinite}}@keyframes d{{50%{{opacity:.55}}}}</style>',
+             f'<rect x="1" y="1" width="{w-2}" height="34" rx="10" fill="#0b0f1a" stroke="{col}" stroke-opacity=".55" stroke-width="1.5"/>',
+             f'<path class="d" d="{icon}" fill="{col}"/>',
+             f'<text x="36" y="22.5" style="font:700 12px {MONO};fill:#e6edf3;letter-spacing:1px">{html.escape(label)}</text></svg>']
+        save(f'badge-{slug}.svg', '\n'.join(o))
+
 def c4_buttons():
     for c in range(1, 8):
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44" role="img" aria-label="Drop a piece in column {c}">',
@@ -459,7 +476,7 @@ def c4_buttons():
         save(f'c4-col{c}.svg', '\n'.join(o))
 
 if __name__ == '__main__':
-    featured(); c4_buttons()
+    featured(); c4_buttons(); badges()
     hero(); about()
     for p in PROJECTS: card(*p)
     title('about', 'ABOUT', '#67e8f9'); title('projects', 'PROJECTS', '#f472b6')
@@ -468,6 +485,6 @@ if __name__ == '__main__':
     from theme import to_light
     for f in sorted(os.listdir(OUT)):
         if f.endswith('-light.svg') or not f.endswith('.svg'): continue
-        if f.startswith(('about', 'title-', 'project-', 'c4-col', 'footer')):
+        if f.startswith(('about', 'title-', 'project-', 'c4-col', 'footer', 'badge-')):
             open(os.path.join(OUT, f[:-4] + '-light.svg'), 'w').write(to_light(open(os.path.join(OUT, f)).read()))
     print(sorted(os.listdir(OUT)))

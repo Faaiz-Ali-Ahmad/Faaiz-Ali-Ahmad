@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="199" height="36" viewBox="0 0 199 36" role="img" aria-label="Walk My Pixel Room">
+<style>.d{animation:d 2s ease-in-out infinite}@keyframes d{50%{opacity:.55}}</style>
+<rect x="1" y="1" width="197" height="34" rx="10" fill="#ffffff" stroke="#db2777" stroke-opacity=".55" stroke-width="1.5"/>
+<path class="d" d="M18.8 11.0h2.4v2.4h-2.4zM16.4 13.4h2.4v2.4h-2.4zM18.8 13.4h2.4v2.4h-2.4zM21.2 13.4h2.4v2.4h-2.4zM14.0 15.8h2.4v2.4h-2.4zM16.4 15.8h2.4v2.4h-2.4zM18.8 15.8h2.4v2.4h-2.4zM21.2 15.8h2.4v2.4h-2.4zM23.6 15.8h2.4v2.4h-2.4zM14.0 18.2h2.4v2.4h-2.4zM18.8 18.2h2.4v2.4h-2.4zM23.6 18.2h2.4v2.4h-2.4zM14.0 20.6h2.4v2.4h-2.4zM18.8 20.6h2.4v2.4h-2.4zM23.6 20.6h2.4v2.4h-2.4z" fill="#db2777"/>
+<text x="36" y="22.5" style="font:700 12px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;fill:#1f2328;letter-spacing:1px">WALK MY PIXEL ROOM</text></svg>

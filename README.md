@@ -4,10 +4,10 @@
 
 <br/><br/>
 
-<a href="https://faaiz-ali-ahmad.github.io/"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/WALK_MY_PIXEL_ROOM-f6f8fa?style=for-the-badge&logo=gamebanana&logoColor=db2777&labelColor=f6f8fa&color=f6f8fa"/><img src="https://img.shields.io/badge/WALK_MY_PIXEL_ROOM-0b0f1a?style=for-the-badge&logo=gamebanana&logoColor=f472b6&labelColor=0b0f1a&color=0b0f1a" alt="Walk my pixel room portfolio"/></picture></a>
-<a href="https://faaiz-ali-ahmad.github.io/neon-paws/"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/PLAY_NEON_PAWS-f6f8fa?style=for-the-badge&logo=itchdotio&logoColor=c2410c&labelColor=f6f8fa&color=f6f8fa"/><img src="https://img.shields.io/badge/PLAY_NEON_PAWS-0b0f1a?style=for-the-badge&logo=itchdotio&logoColor=fb923c&labelColor=0b0f1a&color=0b0f1a" alt="Play NEON PAWS"/></picture></a>
-<a href="https://faaiz-ali-ahmad-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/PORTFOLIO-f6f8fa?style=for-the-badge&logo=vercel&logoColor=0891b2&labelColor=f6f8fa&color=f6f8fa"/><img src="https://img.shields.io/badge/PORTFOLIO-0b0f1a?style=for-the-badge&logo=vercel&logoColor=22d3ee&labelColor=0b0f1a&color=0b0f1a" alt="Portfolio"/></picture></a>
-<a href="https://faaiz-ali-ahmad.github.io/Faaiz-Ali-Ahmad/"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/LET'S_COLLABORATE-f6f8fa?style=for-the-badge&logo=handshake&logoColor=4d7c0f&labelColor=f6f8fa&color=f6f8fa"/><img src="https://img.shields.io/badge/LET'S_COLLABORATE-0b0f1a?style=for-the-badge&logo=handshake&logoColor=a3e635&labelColor=0b0f1a&color=0b0f1a" alt="Let's collaborate"/></picture></a>
+<a href="https://faaiz-ali-ahmad.github.io/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-room-light.svg"/><img src="./assets/badge-room.svg" height="36" alt="Walk my pixel room portfolio"/></picture></a>
+<a href="https://faaiz-ali-ahmad.github.io/neon-paws/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-paws-light.svg"/><img src="./assets/badge-paws.svg" height="36" alt="Play NEON PAWS"/></picture></a>
+<a href="https://faaiz-ali-ahmad-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-portfolio-light.svg"/><img src="./assets/badge-portfolio.svg" height="36" alt="Portfolio"/></picture></a>
+<a href="https://faaiz-ali-ahmad.github.io/Faaiz-Ali-Ahmad/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-collab-light.svg"/><img src="./assets/badge-collab.svg" height="36" alt="Let's collaborate"/></picture></a>
 <img src="https://komarev.com/ghpvc/?username=Faaiz-Ali-Ahmad&label=PROFILE%20VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views"/>
 
 </div>
