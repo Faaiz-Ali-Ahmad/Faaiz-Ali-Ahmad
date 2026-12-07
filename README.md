@@ -5,6 +5,7 @@
 <br/>
 
 <a href="https://faaiz-ali-ahmad-portfolio.vercel.app"><img src="https://img.shields.io/badge/PORTFOLIO-0b0f1a?style=for-the-badge&logo=vercel&logoColor=22d3ee&labelColor=0b0f1a&color=0b0f1a" alt="Portfolio"/></a>
+<a href="https://faaiz-ali-ahmad.github.io/"><img src="https://img.shields.io/badge/WALK_MY_PIXEL_ROOM-0b0f1a?style=for-the-badge&logo=gamebanana&logoColor=f472b6&labelColor=0b0f1a&color=0b0f1a" alt="Walk my pixel room portfolio"/></a>
 <a href="https://faaiz-ali-ahmad.github.io/neon-paws/"><img src="https://img.shields.io/badge/PLAY_NEON_PAWS-0b0f1a?style=for-the-badge&logo=itchdotio&logoColor=fb923c&labelColor=0b0f1a&color=0b0f1a" alt="Play NEON PAWS"/></a>
 <a href="https://faaiz-ali-ahmad.github.io/Faaiz-Ali-Ahmad/"><img src="https://img.shields.io/badge/LET'S_COLLABORATE-0b0f1a?style=for-the-badge&logo=handshake&logoColor=a3e635&labelColor=0b0f1a&color=0b0f1a" alt="Let's collaborate"/></a>
 <img src="https://komarev.com/ghpvc/?username=Faaiz-Ali-Ahmad&label=PROFILE%20VIEWS&color=a78bfa&style=for-the-badge" alt="Profile views"/>
