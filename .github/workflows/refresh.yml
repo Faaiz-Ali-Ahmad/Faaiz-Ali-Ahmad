@@ -2,7 +2,7 @@ name: Refresh live profile
 
 on:
   schedule:
-    - cron: "11 */3 * * *"   # every 3 hours: banner time/weather + stats
+    - cron: "7,37 * * * *"   # every 30 min: banner weather + stats
   workflow_dispatch:
   push:
     branches: [main]
