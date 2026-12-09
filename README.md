@@ -4,9 +4,9 @@
 
 <br/><br/>
 
+<a href="https://faaiz-ali-ahmad-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-portfolio-light.svg"/><img src="./assets/badge-portfolio.svg" height="36" alt="Portfolio"/></picture></a>
 <a href="https://faaiz-ali-ahmad.github.io/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-room-light.svg"/><img src="./assets/badge-room.svg" height="36" alt="Walk my pixel room portfolio"/></picture></a>
 <a href="https://faaiz-ali-ahmad.github.io/neon-paws/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-paws-light.svg"/><img src="./assets/badge-paws.svg" height="36" alt="Play NEON PAWS"/></picture></a>
-<a href="https://faaiz-ali-ahmad-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-portfolio-light.svg"/><img src="./assets/badge-portfolio.svg" height="36" alt="Portfolio"/></picture></a>
 <a href="https://faaiz-ali-ahmad.github.io/Faaiz-Ali-Ahmad/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/badge-collab-light.svg"/><img src="./assets/badge-collab.svg" height="36" alt="Let's collaborate"/></picture></a>
 
 </div>
