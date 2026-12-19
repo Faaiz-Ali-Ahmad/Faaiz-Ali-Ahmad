@@ -1,0 +1,45 @@
+{
+ "when": "2026-12-07",
+ "results": [
+  {
+   "name": "ZH Climate Solutions",
+   "url": "https://zh-climate-solutions-inc.vercel.app/",
+   "scores": {
+    "performance": 66,
+    "accessibility": 88,
+    "best-practices": 100,
+    "seo": 61
+   }
+  },
+  {
+   "name": "Zatam to Zim",
+   "url": "https://zatam-to-zim.vercel.app/",
+   "scores": {
+    "performance": 75,
+    "accessibility": 83,
+    "best-practices": 96,
+    "seo": 91
+   }
+  },
+  {
+   "name": "Portfolio",
+   "url": "https://faaiz-ali-ahmad-portfolio.vercel.app/",
+   "scores": {
+    "performance": 44,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+   }
+  },
+  {
+   "name": "NEON PAWS",
+   "url": "https://faaiz-ali-ahmad.github.io/neon-paws/",
+   "scores": {
+    "performance": 91,
+    "accessibility": 91,
+    "best-practices": 100,
+    "seo": 100
+   }
+  }
+ ]
+}
