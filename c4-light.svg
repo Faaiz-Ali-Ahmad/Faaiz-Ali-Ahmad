@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="Community Connect Four, game 1">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+<radialGradient id="hp" cx=".35" cy=".35"><stop offset="0" stop-color="#fbcfe8"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#9d174d"/></radialGradient>
+<radialGradient id="hc" cx=".35" cy=".35"><stop offset="0" stop-color="#cffafe"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#155e75"/></radialGradient></defs>
+<style>.drop{animation:drop .7s cubic-bezier(.3,0,.6,1.4) both}@keyframes drop{from{transform:translateY(-450px)}}
+.win{animation:w 1s ease-in-out infinite}@keyframes w{50%{opacity:.45}}
+.s{font:500 12px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;fill:#57606a}.l{font:700 11px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;fill:#6e7781;letter-spacing:1.5px}.b{font:700 13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace}
+.pulse{animation:p 1.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}</style>
+<rect x="1" y="1" width="998" height="498" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<path d="M43 24h12v3h-12zM40 27h3v3h-3zM40 30h3v3h-3zM40 33h3v3h-3zM40 36h3v3h-3zM40 39h3v3h-3zM43 42h12v3h-12zM61 24h9v3h-9zM58 27h3v3h-3zM70 27h3v3h-3zM58 30h3v3h-3zM70 30h3v3h-3zM58 33h3v3h-3zM70 33h3v3h-3zM58 36h3v3h-3zM70 36h3v3h-3zM58 39h3v3h-3zM70 39h3v3h-3zM61 42h9v3h-9zM76 24h3v3h-3zM88 24h3v3h-3zM76 27h6v3h-6zM85 27h6v3h-6zM76 30h3v3h-3zM82 30h3v3h-3zM88 30h3v3h-3zM76 33h3v3h-3zM82 33h3v3h-3zM88 33h3v3h-3zM76 36h3v3h-3zM88 36h3v3h-3zM76 39h3v3h-3zM88 39h3v3h-3zM76 42h3v3h-3zM88 42h3v3h-3zM94 24h3v3h-3zM106 24h3v3h-3zM94 27h6v3h-6zM103 27h6v3h-6zM94 30h3v3h-3zM100 30h3v3h-3zM106 30h3v3h-3zM94 33h3v3h-3zM100 33h3v3h-3zM106 33h3v3h-3zM94 36h3v3h-3zM106 36h3v3h-3zM94 39h3v3h-3zM106 39h3v3h-3zM94 42h3v3h-3zM106 42h3v3h-3zM112 24h3v3h-3zM124 24h3v3h-3zM112 27h3v3h-3zM124 27h3v3h-3zM112 30h3v3h-3zM124 30h3v3h-3zM112 33h3v3h-3zM124 33h3v3h-3zM112 36h3v3h-3zM124 36h3v3h-3zM112 39h3v3h-3zM124 39h3v3h-3zM115 42h9v3h-9zM130 24h3v3h-3zM142 24h3v3h-3zM130 27h6v3h-6zM142 27h3v3h-3zM130 30h3v3h-3zM136 30h3v3h-3zM142 30h3v3h-3zM130 33h3v3h-3zM139 33h6v3h-6zM130 36h3v3h-3zM142 36h3v3h-3zM130 39h3v3h-3zM142 39h3v3h-3zM130 42h3v3h-3zM142 42h3v3h-3zM148 24h15v3h-15zM154 27h3v3h-3zM154 30h3v3h-3zM154 33h3v3h-3zM154 36h3v3h-3zM154 39h3v3h-3zM148 42h15v3h-15zM166 24h15v3h-15zM172 27h3v3h-3zM172 30h3v3h-3zM172 33h3v3h-3zM172 36h3v3h-3zM172 39h3v3h-3zM172 42h3v3h-3zM184 24h3v3h-3zM196 24h3v3h-3zM184 27h3v3h-3zM196 27h3v3h-3zM187 30h3v3h-3zM193 30h3v3h-3zM190 33h3v3h-3zM190 36h3v3h-3zM190 39h3v3h-3zM190 42h3v3h-3zM223 24h12v3h-12zM220 27h3v3h-3zM220 30h3v3h-3zM220 33h3v3h-3zM220 36h3v3h-3zM220 39h3v3h-3zM223 42h12v3h-12zM241 24h9v3h-9zM238 27h3v3h-3zM250 27h3v3h-3zM238 30h3v3h-3zM250 30h3v3h-3zM238 33h3v3h-3zM250 33h3v3h-3zM238 36h3v3h-3zM250 36h3v3h-3zM238 39h3v3h-3zM250 39h3v3h-3zM241 42h9v3h-9zM256 24h3v3h-3zM268 24h3v3h-3zM256 27h6v3h-6zM268 27h3v3h-3zM256 30h3v3h-3zM262 30h3v3h-3zM268 30h3v3h-3zM256 33h3v3h-3zM265 33h6v3h-6zM256 36h3v3h-3zM268 36h3v3h-3zM256 39h3v3h-3zM268 39h3v3h-3zM256 42h3v3h-3zM268 42h3v3h-3zM274 24h3v3h-3zM286 24h3v3h-3zM274 27h6v3h-6zM286 27h3v3h-3zM274 30h3v3h-3zM280 30h3v3h-3zM286 30h3v3h-3zM274 33h3v3h-3zM283 33h6v3h-6zM274 36h3v3h-3zM286 36h3v3h-3zM274 39h3v3h-3zM286 39h3v3h-3zM274 42h3v3h-3zM286 42h3v3h-3zM292 24h15v3h-15zM292 27h3v3h-3zM292 30h3v3h-3zM292 33h12v3h-12zM292 36h3v3h-3zM292 39h3v3h-3zM292 42h15v3h-15zM313 24h12v3h-12zM310 27h3v3h-3zM310 30h3v3h-3zM310 33h3v3h-3zM310 36h3v3h-3zM310 39h3v3h-3zM313 42h12v3h-12zM328 24h15v3h-15zM334 27h3v3h-3zM334 30h3v3h-3zM334 33h3v3h-3zM334 36h3v3h-3zM334 39h3v3h-3zM334 42h3v3h-3zM373 24h3v3h-3zM370 27h6v3h-6zM367 30h3v3h-3zM373 30h3v3h-3zM364 33h3v3h-3zM373 33h3v3h-3zM364 36h15v3h-15zM373 39h3v3h-3zM373 42h3v3h-3z" fill="url(#t)" filter="url(#g)"/>
+<rect x="40" y="70" width="442" height="380" rx="12" fill="#dbeafe" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="75.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="323.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="105.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="75.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="323.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="167.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="75.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="323.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="229.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="75.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="323.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="291.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="75.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="323.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="353.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="75.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="137.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="199.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="261.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<g class="drop"><circle cx="261.0" cy="415.0" r="21.0" fill="url(#hp)"/><circle cx="261.0" cy="415.0" r="13.0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></g>
+<circle cx="323.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="385.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="447.0" cy="415.0" r="25.0" fill="#ffffff" stroke="#d0d7de"/>
+<text x="75.0" y="472" text-anchor="middle" class="b" fill="#6e7781">1</text>
+<text x="137.0" y="472" text-anchor="middle" class="b" fill="#6e7781">2</text>
+<text x="199.0" y="472" text-anchor="middle" class="b" fill="#6e7781">3</text>
+<text x="261.0" y="472" text-anchor="middle" class="b" fill="#6e7781">4</text>
+<text x="323.0" y="472" text-anchor="middle" class="b" fill="#6e7781">5</text>
+<text x="385.0" y="472" text-anchor="middle" class="b" fill="#6e7781">6</text>
+<text x="447.0" y="472" text-anchor="middle" class="b" fill="#6e7781">7</text>
+<text x="522" y="86" class="l">NOW PLAYING</text>
+<circle cx="534" cy="112" r="11" fill="url(#hc)" class="pulse"/>
+<path d="M554 101h15v3h-15zM560 104h3v3h-3zM560 107h3v3h-3zM560 110h3v3h-3zM560 113h3v3h-3zM560 116h3v3h-3zM560 119h3v3h-3zM572 101h15v3h-15zM572 104h3v3h-3zM572 107h3v3h-3zM572 110h12v3h-12zM572 113h3v3h-3zM572 116h3v3h-3zM572 119h15v3h-15zM593 101h9v3h-9zM590 104h3v3h-3zM602 104h3v3h-3zM590 107h3v3h-3zM602 107h3v3h-3zM590 110h15v3h-15zM590 113h3v3h-3zM602 113h3v3h-3zM590 116h3v3h-3zM602 116h3v3h-3zM590 119h3v3h-3zM602 119h3v3h-3zM608 101h3v3h-3zM620 101h3v3h-3zM608 104h6v3h-6zM617 104h6v3h-6zM608 107h3v3h-3zM614 107h3v3h-3zM620 107h3v3h-3zM608 110h3v3h-3zM614 110h3v3h-3zM620 110h3v3h-3zM608 113h3v3h-3zM620 113h3v3h-3zM608 116h3v3h-3zM620 116h3v3h-3zM608 119h3v3h-3zM620 119h3v3h-3zM647 101h12v3h-12zM644 104h3v3h-3zM644 107h3v3h-3zM644 110h3v3h-3zM644 113h3v3h-3zM644 116h3v3h-3zM647 119h12v3h-12zM662 101h3v3h-3zM674 101h3v3h-3zM662 104h3v3h-3zM674 104h3v3h-3zM665 107h3v3h-3zM671 107h3v3h-3zM668 110h3v3h-3zM668 113h3v3h-3zM668 116h3v3h-3zM668 119h3v3h-3zM683 101h9v3h-9zM680 104h3v3h-3zM692 104h3v3h-3zM680 107h3v3h-3zM692 107h3v3h-3zM680 110h15v3h-15zM680 113h3v3h-3zM692 113h3v3h-3zM680 116h3v3h-3zM692 116h3v3h-3zM680 119h3v3h-3zM692 119h3v3h-3zM698 101h3v3h-3zM710 101h3v3h-3zM698 104h6v3h-6zM710 104h3v3h-3zM698 107h3v3h-3zM704 107h3v3h-3zM710 107h3v3h-3zM698 110h3v3h-3zM707 110h6v3h-6zM698 113h3v3h-3zM710 113h3v3h-3zM698 116h3v3h-3zM710 116h3v3h-3zM698 119h3v3h-3zM710 119h3v3h-3z" fill="#0891b2" filter="url(#g)"/>
+<text x="522" y="168" class="l">SCOREBOARD · GAME #1</text>
+<rect x="522" y="180" width="102" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="534" y="200" class="l" style="fill:#db2777">PINK</text>
+<path d="M537 208h9v3h-9zM534 211h3v3h-3zM543 211h6v3h-6zM534 214h3v3h-3zM540 214h3v3h-3zM546 214h3v3h-3zM534 217h3v3h-3zM540 217h3v3h-3zM546 217h3v3h-3zM534 220h3v3h-3zM540 220h3v3h-3zM546 220h3v3h-3zM534 223h6v3h-6zM546 223h3v3h-3zM537 226h9v3h-9z" fill="#1f2328"/>
+<rect x="634" y="180" width="102" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="646" y="200" class="l" style="fill:#0891b2">CYAN</text>
+<path d="M649 208h9v3h-9zM646 211h3v3h-3zM655 211h6v3h-6zM646 214h3v3h-3zM652 214h3v3h-3zM658 214h3v3h-3zM646 217h3v3h-3zM652 217h3v3h-3zM658 217h3v3h-3zM646 220h3v3h-3zM652 220h3v3h-3zM658 220h3v3h-3zM646 223h6v3h-6zM658 223h3v3h-3zM649 226h9v3h-9z" fill="#1f2328"/>
+<rect x="746" y="180" width="102" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="758" y="200" class="l" style="fill:#b45309">DRAWS</text>
+<path d="M761 208h9v3h-9zM758 211h3v3h-3zM767 211h6v3h-6zM758 214h3v3h-3zM764 214h3v3h-3zM770 214h3v3h-3zM758 217h3v3h-3zM764 217h3v3h-3zM770 217h3v3h-3zM758 220h3v3h-3zM764 220h3v3h-3zM770 220h3v3h-3zM758 223h6v3h-6zM770 223h3v3h-3zM761 226h9v3h-9z" fill="#1f2328"/>
+<text x="522" y="266" class="l">LAST MOVES</text>
+<circle cx="528" cy="286" r="5" fill="#db2777"/>
+<text x="540" y="290" class="s"><tspan fill="#1f2328">@Faaiz-Ali-Ahmad</tspan> → column 4</text>
+<text x="522" y="414" class="l">TOP PLAYERS</text>
+<text x="522" y="438" class="s">🥇 @Faaiz-Ali-Ahmad (1)</text>
+</svg>
